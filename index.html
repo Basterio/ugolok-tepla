@@ -67,6 +67,22 @@
     button{font:inherit;color:inherit;touch-action:manipulation;-webkit-appearance:none;appearance:none}
     @keyframes bgShift{from{background-position:0% 0%}to{background-position:100% 100%}}
     :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:6px}
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background-image:
+        radial-gradient(circle, rgba(229,99,140,.22) 1.5px, transparent 1.6px),
+        radial-gradient(circle, rgba(90,169,230,.2) 1.5px, transparent 1.6px);
+      background-size:190px 190px, 260px 260px;
+      background-position:0 0, 90px 120px;
+      animation:starsDrift 30s linear infinite alternate,starsTwinkle 7s ease-in-out infinite alternate;
+    }
+    @keyframes starsDrift{to{background-position:60px 40px,-70px 90px}}
+    @keyframes starsTwinkle{from{opacity:.3}to{opacity:.75}}
+    .progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:70;border-radius:0 999px 999px 0;background:linear-gradient(90deg,var(--rose),var(--lilac),var(--sky));transition:width .15s linear;pointer-events:none}
 
     /* ---------- Hero ---------- */
     .hero{
@@ -104,34 +120,56 @@
       line-height:.96;
       letter-spacing:-.02em;
     }
-    .hero h1 .name{display:block;color:var(--rose);font-style:italic}
+    .hero h1 .name{
+      display:block;
+      cursor:pointer;
+      -webkit-user-select:none;
+      user-select:none;
+      -webkit-tap-highlight-color:transparent;
+      touch-action:manipulation;
+      font-style:italic;
+      color:var(--rose);
+      background:linear-gradient(90deg,var(--rose),var(--rose-deep),var(--lilac),var(--sky),var(--lilac),var(--rose-deep),var(--rose));
+      background-size:400% 100%;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:nameShine 12s ease-in-out infinite alternate;
+    }
+    @keyframes nameShine{from{background-position:0% 50%}to{background-position:100% 50%}}
     .hero-badge{
       position:relative;
       display:inline-block;
-      margin:16px auto 0;
-      padding:6px 18px 7px;
+      margin:18px auto 0;
+      padding:9px 26px 10px;
       border:2px dashed var(--sky);
       border-radius:999px;
       background:rgba(220,239,252,.7);
       color:var(--sky-deep);
-      font-family:Georgia,"Times New Roman",serif;
-      font-style:italic;
-      font-size:clamp(16px,2.4vw,21px);
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:clamp(22px,3.5vw,31px);
+      line-height:1.25;
       transform:rotate(-2deg);
+      box-shadow:0 8px 20px rgba(90,169,230,.16);
     }
     .squiggle{
       position:relative;
       display:block;
-      width:min(260px,60vw);
-      height:18px;
-      margin:8px auto 14px;
+      width:min(320px,68vw);
+      height:22px;
+      margin:10px auto 16px;
       color:var(--gold);
     }
+    .squiggle path{stroke-dasharray:420;stroke-dashoffset:420;animation:drawLine 1.4s .35s ease-out forwards}
+    @keyframes drawLine{to{stroke-dashoffset:0}}
     .hero-sub{
       position:relative;
       max-width:540px;
       margin:0 auto;
-      font-size:18px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-style:italic;
+      font-size:19px;
+      line-height:1.5;
       color:var(--muted);
     }
     .hero-links{
@@ -155,20 +193,50 @@
     }
     .hero-links a:hover{background:var(--paper);border-color:var(--rose);transform:translateY(-2px)}
     .hero-top, .hero h1, .hero-sub, .hero-links{animation:heroIn .8s ease both}
-    .hero-badge{animation:heroFade .8s .1s ease both}
+    .hero-badge{animation:heroFade .8s .1s ease both,badgeSway 5.5s 1.2s ease-in-out infinite}
+    @keyframes badgeSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1.5deg) translateY(-5px)}}
     @keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
     @keyframes heroFade{from{opacity:0}to{opacity:1}}
 
     /* ---------- Sections ---------- */
     .section{max-width:920px;margin:0 auto 76px;padding:0 24px}
     .section h2{
+      position:relative;
+      width:-webkit-fit-content;
+      width:fit-content;
       margin:0 0 6px;
-      font-family:Georgia,"Times New Roman",serif;
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
       font-weight:400;
-      font-size:clamp(26px,3.4vw,36px);
-      letter-spacing:-.01em;
+      font-size:clamp(30px,4vw,44px);
+      line-height:1.15;
+      letter-spacing:0;
     }
-    .section-sub{margin:0 0 22px;color:var(--muted);font-size:16px}
+    .section h2::after{
+      content:"";
+      display:block;
+      width:100%;
+      height:4px;
+      margin-top:6px;
+      border-radius:999px;
+      background:linear-gradient(90deg,var(--rose),var(--lilac),var(--sky));
+      transform-origin:left center;
+      transition:transform .8s cubic-bezier(.2,.7,.2,1) .15s;
+    }
+    .section.reveal:not(.in) h2::after{transform:scaleX(0)}
+    .letter-section h2,.eyes-section h2{margin-left:auto;margin-right:auto}
+    .letter-section h2::after,.eyes-section h2::after{margin-left:auto;margin-right:auto;transform-origin:center}
+    .section-sub{
+      position:relative;
+      display:inline-block;
+      margin:0 0 22px;
+      color:var(--muted);
+      font-family:Georgia,"Times New Roman",serif;
+      font-style:italic;
+      font-size:17px;
+      line-height:1.45;
+    }
+    .section-sub::before{content:"✦";display:inline-block;margin-right:7px;color:var(--gold);font-style:normal;font-size:15px;animation:twinkle 2.4s ease-in-out infinite}
+    @keyframes twinkle{0%,100%{opacity:.5;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
 
     /* ---------- Envelope / letter ---------- */
     .letter-section{text-align:center}
@@ -184,7 +252,9 @@
       cursor:pointer;
       perspective:900px;
       -webkit-tap-highlight-color:transparent;
+      animation:envFloat 6s ease-in-out infinite;
     }
+    @keyframes envFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
     .env-back{
       position:absolute;
       inset:0;
@@ -262,6 +332,8 @@
     }
     .envelope:hover .env-seal{transform:translate(-50%,-50%) scale(1.06)}
     .envelope.is-open .env-seal{opacity:0}
+    .env-seal::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(229,99,140,.5);animation:sealPing 2.8s ease-out infinite;pointer-events:none}
+    @keyframes sealPing{0%{transform:scale(.92);opacity:.75}75%,100%{transform:scale(1.55);opacity:0}}
     .letter{
       position:relative;
       max-width:560px;
@@ -290,6 +362,13 @@
     }
     .letter p{margin:0 0 13px}
     .letter p:last-child{margin-bottom:0}
+    .letter p{animation:letterP .5s ease both}
+    .letter p:nth-child(1){animation-delay:.04s}
+    .letter p:nth-child(2){animation-delay:.1s}
+    .letter p:nth-child(3){animation-delay:.16s}
+    .letter p:nth-child(4){animation-delay:.22s}
+    .letter p:nth-child(5){animation-delay:.28s}
+    @keyframes letterP{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     .letter-hello{
       font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
       font-style:normal;
@@ -307,7 +386,7 @@
       line-height:1.4;
       color:var(--rose-deep);
     }
-    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes rise{from{opacity:0;transform:translateY(18px) rotate(-1.2deg) scale(.985)}to{opacity:1;transform:none}}
 
     /* ---------- Eyes ---------- */
     .eyes-section{text-align:center}
@@ -319,20 +398,27 @@
       width:min(340px,80vw);
       display:inline-block;
     }
-    .eyes-svg{width:100%;height:auto;display:block}
+    .eyes-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 18px rgba(90,169,230,.16));transition:filter .3s ease}
+    .eyes:hover .eyes-svg{filter:drop-shadow(0 14px 26px rgba(90,169,230,.3))}
     .eyes .eye{transform-box:fill-box;transform-origin:center;transition:transform .22s ease}
+    .eyes .gaze{transition:transform .12s ease-out}
     .eyes.wink .eye.right{transform:scaleY(.1)}
+    .eyes.blink .eye{transform:scaleY(.08)}
     .eyes-msg{
       min-height:30px;
       margin:16px 0 0;
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:22px;
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:26px;
+      line-height:1.3;
       color:var(--sky-deep);
     }
 
     /* ---------- Wishes ---------- */
     .wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:start}
     .wish-card{
+      --wc:rgba(229,99,140,.32);
+      position:relative;
+      overflow:hidden;
       display:block;
       width:100%;
       text-align:left;
@@ -343,36 +429,47 @@
       border:1px solid var(--line);
       border-top:4px solid var(--rose);
       box-shadow:0 6px 18px rgba(61,43,51,.06);
-      transition:transform .25s ease,box-shadow .25s ease,background .3s ease,border-color .3s ease;
+      transition:transform .3s cubic-bezier(.2,.7,.3,1.2),box-shadow .3s ease,background .3s ease,border-color .3s ease;
     }
-    .wish-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(61,43,51,.13)}
-    .wish-card:nth-child(1){border-top-color:var(--sky)}
-    .wish-card:nth-child(2){border-top-color:var(--rose)}
-    .wish-card:nth-child(3){border-top-color:var(--peach)}
-    .wish-card:nth-child(4){border-top-color:var(--mint)}
-    .wish-card:nth-child(5){border-top-color:var(--lilac)}
-    .wish-card:nth-child(6){border-top-color:var(--lemon)}
+    .wish-card::after{content:"";position:absolute;top:0;left:-140%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
+    .wish-card:hover{transform:translateY(-5px) rotate(-.7deg);box-shadow:0 16px 32px var(--wc)}
+    .wish-card:nth-child(even):hover{transform:translateY(-5px) rotate(.7deg)}
+    .wish-card:hover::after{left:150%}
+    .wish-card:active{transform:translateY(-1px) scale(.985)}
+    .wish-card:nth-child(1){border-top-color:var(--sky);--wc:rgba(90,169,230,.34)}
+    .wish-card:nth-child(2){border-top-color:var(--rose);--wc:rgba(229,99,140,.32)}
+    .wish-card:nth-child(3){border-top-color:var(--peach);--wc:rgba(255,176,124,.42)}
+    .wish-card:nth-child(4){border-top-color:var(--mint);--wc:rgba(105,200,178,.4)}
+    .wish-card:nth-child(5){border-top-color:var(--lilac);--wc:rgba(169,139,230,.4)}
+    .wish-card:nth-child(6){border-top-color:var(--lemon);--wc:rgba(242,201,76,.42)}
     .wish-card:nth-child(1).is-open{background:var(--sky-soft)}
     .wish-card:nth-child(2).is-open{background:var(--rose-soft)}
     .wish-card:nth-child(3).is-open{background:var(--peach-soft)}
     .wish-card:nth-child(4).is-open{background:var(--mint-soft)}
     .wish-card:nth-child(5).is-open{background:var(--lilac-soft)}
     .wish-card:nth-child(6).is-open{background:var(--lemon-soft)}
-    .wish-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-    .wish-title{font-family:Georgia,"Times New Roman",serif;font-size:21px}
-    .wish-hint{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .wish-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+    .wish-title{font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;font-size:25px;line-height:1.2}
+    .wish-hint{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:color .25s ease}
+    .wish-card:hover .wish-hint{color:var(--rose-deep)}
+    .wish-card .h-open{display:inline-block;animation:hintNudge 2.2s ease-in-out infinite}
+    @keyframes hintNudge{0%,100%{transform:translateX(0);opacity:.7}50%{transform:translateX(3px);opacity:1}}
     .wish-card.is-open .h-open{display:none}
     .wish-card:not(.is-open) .h-close{display:none}
     .wish-body{
+      position:relative;
+      z-index:1;
       display:none;
       margin-top:12px;
       padding-top:12px;
       border-top:1px dashed rgba(51,48,74,.2);
-      font-size:16px;
-      line-height:1.5;
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:20px;
+      line-height:1.4;
     }
-    .wish-card.is-open .wish-body{display:block;animation:wishReveal .35s ease both}
-    @keyframes wishReveal{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    .wish-card.is-open .wish-body{display:block;animation:wishReveal .45s cubic-bezier(.2,.8,.3,1.2) both}
+    .wish-card.is-open{box-shadow:0 12px 26px var(--wc)}
+    @keyframes wishReveal{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
     .wish-done{
       margin:20px 0 0;
       padding:14px 18px;
@@ -380,11 +477,13 @@
       background:var(--lemon-soft);
       color:var(--ink);
       text-align:center;
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:22px;
       animation:popIn .45s cubic-bezier(.2,.8,.3,1.3) both;
     }
     @keyframes popIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-    .wish-card.flash{animation:cardFlash .5s ease}
-    @keyframes cardFlash{0%{filter:brightness(1)}40%{filter:brightness(1.15)}100%{filter:brightness(1)}}
+    .wish-card.flash{animation:cardFlash .55s cubic-bezier(.2,.8,.3,1.2)}
+    @keyframes cardFlash{0%{filter:brightness(1);transform:translateY(0) scale(1)}35%{filter:brightness(1.12);transform:translateY(-4px) scale(1.035)}70%{filter:brightness(1.04);transform:translateY(1px) scale(.995)}100%{filter:brightness(1);transform:none}}
 
     /* ---------- Balbeska ---------- */
     .reasons{
@@ -396,46 +495,65 @@
       gap:12px;
     }
     .reasons li{
+      --acc:var(--sky);
+      --acc-soft:var(--sky-soft);
+      --acc-shadow:rgba(90,169,230,.32);
       padding:14px 18px;
       border-radius:14px;
-      background:var(--sky-soft);
-      font-size:16px;
+      background:linear-gradient(135deg,var(--acc-soft),rgba(255,255,255,.6));
+      border:1.5px solid var(--acc);
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:21px;
+      line-height:1.35;
+      transition:transform .25s ease,box-shadow .25s ease;
     }
-    .reasons li:nth-child(2){background:var(--rose-soft)}
-    .reasons li:nth-child(3){background:var(--peach-soft)}
-    .reasons li:nth-child(4){background:var(--mint-soft)}
-    .reasons li:nth-child(5){background:var(--lilac-soft)}
-    .reasons li:nth-child(6){background:var(--lemon-soft)}
+    .reasons li:nth-child(2){--acc:var(--rose);--acc-soft:var(--rose-soft);--acc-shadow:rgba(229,99,140,.32)}
+    .reasons li:nth-child(3){--acc:var(--peach);--acc-soft:var(--peach-soft);--acc-shadow:rgba(255,176,124,.42)}
+    .reasons li:nth-child(4){--acc:var(--mint);--acc-soft:var(--mint-soft);--acc-shadow:rgba(105,200,178,.4)}
+    .reasons li:nth-child(5){--acc:var(--lilac);--acc-soft:var(--lilac-soft);--acc-shadow:rgba(169,139,230,.4)}
+    .reasons li:nth-child(6){--acc:var(--lemon);--acc-soft:var(--lemon-soft);--acc-shadow:rgba(242,201,76,.42)}
+    .reasons li:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 12px 24px var(--acc-shadow)}
     .balbes-cta{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
     .btn-rose{
+      position:relative;
+      overflow:hidden;
       padding:12px 24px;
       border:0;
       border-radius:999px;
-      background:var(--rose);
+      background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+      background-size:180% 180%;
       color:#fff;
       font-size:16px;
       cursor:pointer;
       box-shadow:0 8px 18px rgba(194,63,105,.28);
-      transition:transform .2s ease,background .2s ease;
+      transition:transform .2s ease,box-shadow .2s ease;
+      animation:btnGlow 4.5s ease-in-out infinite;
     }
-    .btn-rose:hover{transform:translateY(-2px);background:var(--rose-deep)}
+    .btn-rose::after{content:"";position:absolute;top:0;left:-130%;width:70%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+    .btn-rose:hover::after{left:140%}
+    .btn-rose:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 26px rgba(194,63,105,.42)}
+    .btn-rose:active{transform:translateY(0) scale(.98)}
+    @keyframes btnGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
     .balbes-msg{
       margin:0;
-      min-height:28px;
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:22px;
+      min-height:30px;
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:26px;
+      line-height:1.3;
       color:var(--rose-deep);
     }
 
     /* ---------- Style & cats ---------- */
     .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-    .duo-card{padding:20px 22px;border-radius:18px;font-size:16px;transition:transform .25s ease}
-    .duo-card:hover{transform:translateY(-4px)}
-    .duo-card h3{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:22px}
-    .duo-card p{margin:0}
+    .duo-card{padding:20px 22px;border-radius:18px;font-size:16px;transition:transform .25s ease,box-shadow .25s ease}
+    .duo-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(61,43,51,.1)}
+    .duo-card h3{margin:0 0 8px;font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;font-weight:400;font-size:27px;line-height:1.25}
+    .duo-card p{margin:0;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;line-height:1.5}
     .duo-card.style-card{background:var(--peach-soft);border-top:4px solid var(--peach)}
     .duo-card.cats-card{background:var(--sky-soft);border-top:4px solid var(--sky)}
-    .cat-svg{width:84px;height:auto;display:block;margin:0 0 10px;color:var(--sky-deep)}
+    .cat-svg{width:84px;height:auto;display:block;margin:0 0 10px;color:var(--sky-deep);transition:transform .3s ease}
+    .duo-card:hover .cat-svg{animation:catWiggle .6s ease}
+    @keyframes catWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}70%{transform:rotate(6deg)}}
     .paw-row{display:flex;gap:14px;justify-content:center;margin:20px 0 0}
     .paw{width:32px;height:32px;color:var(--rose);animation:floaty 5s ease-in-out infinite}
     .paw:nth-child(2){animation-delay:.6s;color:var(--sky)}
@@ -447,35 +565,93 @@
     .mood-btn{
       padding:11px 20px;
       border-radius:999px;
-      border:1px solid var(--line);
+      border:1.5px solid var(--line);
       background:var(--paper);
       cursor:pointer;
       font-size:15px;
-      transition:background .2s ease,border-color .2s ease,transform .2s ease;
+      transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
     }
-    .mood-btn:hover{border-color:var(--rose);transform:translateY(-2px)}
-    .mood-btn[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
-    .mood-reply{margin:0;min-height:28px;font-size:18px;color:var(--rose-deep)}
+    .mood-btn:hover{transform:translateY(-2px)}
+    .mood-btn:active{transform:translateY(0) scale(.97)}
+    .mood-btn[data-mood="great"]{background:var(--mint-soft);border-color:var(--mint);color:#1F6E5F}
+    .mood-btn[data-mood="great"]:hover{box-shadow:0 8px 18px rgba(105,200,178,.38)}
+    .mood-btn[data-mood="great"][aria-pressed="true"]{background:#2F9C84;border-color:#2F9C84;color:#fff;box-shadow:0 8px 18px rgba(47,156,132,.35)}
+    .mood-btn[data-mood="ok"]{background:var(--sky-soft);border-color:var(--sky);color:var(--sky-deep)}
+    .mood-btn[data-mood="ok"]:hover{box-shadow:0 8px 18px rgba(90,169,230,.38)}
+    .mood-btn[data-mood="ok"][aria-pressed="true"]{background:var(--sky-deep);border-color:var(--sky-deep);color:#fff;box-shadow:0 8px 18px rgba(47,111,176,.35)}
+    .mood-btn[data-mood="tired"]{background:var(--lilac-soft);border-color:var(--lilac);color:#5B3FB5}
+    .mood-btn[data-mood="tired"]:hover{box-shadow:0 8px 18px rgba(169,139,230,.38)}
+    .mood-btn[data-mood="tired"][aria-pressed="true"]{background:#7C5CDB;border-color:#7C5CDB;color:#fff;box-shadow:0 8px 18px rgba(124,92,219,.35)}
+    .mood-btn[data-mood="meh"]{background:var(--peach-soft);border-color:var(--peach);color:#9A5A1F}
+    .mood-btn[data-mood="meh"]:hover{box-shadow:0 8px 18px rgba(255,176,124,.4)}
+    .mood-btn[data-mood="meh"][aria-pressed="true"]{background:#E08A4F;border-color:#E08A4F;color:#fff;box-shadow:0 8px 18px rgba(224,138,79,.35)}
+    .mood-reply{
+      margin:0;
+      min-height:30px;
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:25px;
+      line-height:1.3;
+      color:var(--rose-deep);
+    }
+    .mood-reply.pop{animation:moodPop .45s cubic-bezier(.2,.8,.3,1.3)}
+    @keyframes moodPop{0%{opacity:0;transform:translateY(6px) scale(.96)}60%{opacity:1;transform:translateY(0) scale(1.03)}100%{opacity:1;transform:none}}
 
     /* ---------- Spark ---------- */
-    .spark-wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 4px}
+    .spark-wrap{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      max-width:440px;
+      margin:0 auto;
+      padding:34px 24px 24px;
+      border-radius:30px;
+      background:radial-gradient(circle at 50% 30%,#FFFDFB 0%,var(--rose-soft) 55%,var(--lilac-soft) 100%);
+      border:1.5px dashed rgba(229,99,140,.35);
+      box-shadow:0 18px 40px rgba(229,99,140,.14);
+    }
+    .spark-wrap::before,.spark-wrap::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0;filter:blur(1px);opacity:.8}
+    .spark-wrap::before{width:92px;height:92px;background:var(--lemon-soft);top:-28px;left:-22px;animation:cozyFloat 7s ease-in-out infinite}
+    .spark-wrap::after{width:78px;height:78px;background:var(--mint-soft);bottom:-22px;right:-18px;animation:cozyFloat 8.5s 1s ease-in-out infinite reverse}
+    @keyframes cozyFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8px,10px) scale(1.08)}}
+    .paw-halo{
+      position:absolute;
+      left:50%;
+      top:9px;
+      width:170px;
+      height:170px;
+      margin-left:-85px;
+      border-radius:50%;
+      background:radial-gradient(circle,#fff 0%,rgba(255,255,255,.75) 45%,rgba(255,255,255,0) 70%);
+      box-shadow:0 0 0 6px rgba(255,255,255,.35),inset 0 -8px 22px rgba(229,99,140,.12);
+      animation:haloPulse 3.6s ease-in-out infinite;
+      pointer-events:none;
+      z-index:0;
+    }
+    @keyframes haloPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
     .spark-star{
       position:relative;
       z-index:1;
-      width:110px;
-      height:110px;
+      width:120px;
+      height:120px;
       border:0;
+      padding:0;
       background:transparent;
       cursor:pointer;
       color:var(--rose);
       transition:transform .25s ease;
+      -webkit-tap-highlight-color:transparent;
+      touch-action:manipulation;
     }
     .spark-star:hover{transform:scale(1.08) rotate(-6deg)}
-    .spark-star svg{width:100%;height:100%;display:block;animation:pulse 2.6s ease-in-out infinite}
-    @keyframes pulse{0%,100%{filter:drop-shadow(0 0 0 rgba(229,99,140,0))}50%{filter:drop-shadow(0 0 16px rgba(229,99,140,.6))}}
+    .spark-star:active{transform:scale(.95)}
+    .spark-star svg{width:100%;height:100%;display:block;animation:pulse 2.6s ease-in-out infinite,pawWobble 4.5s ease-in-out infinite}
+    @keyframes pulse{0%,100%{filter:drop-shadow(0 8px 10px rgba(229,99,140,.16))}50%{filter:drop-shadow(0 6px 22px rgba(229,99,140,.55))}}
+    @keyframes pawWobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
     .spark-star.pop{animation:starpop .55s cubic-bezier(.2,.8,.3,1.3)}
     @keyframes starpop{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.35) rotate(14deg)}70%{transform:scale(.92) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
-    .spark-layer{position:absolute;left:50%;top:70px;width:0;height:0;pointer-events:none}
+    .spark-layer{position:absolute;left:50%;top:94px;width:0;height:0;pointer-events:none;z-index:2}
     .spark{
       position:absolute;
       width:9px;
@@ -502,18 +678,50 @@
     @keyframes ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(4.4);opacity:0}}
     @keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}}
     .spark-msg{
+      position:relative;
+      z-index:1;
       margin:14px 0 0;
-      min-height:28px;
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:22px;
+      min-height:30px;
+      font-family:"Marck Script","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand","Gabriola",cursive;
+      font-size:26px;
+      line-height:1.2;
       color:var(--rose-deep);
     }
+    .spark-msg.pop{animation:msgPop .45s cubic-bezier(.2,.8,.3,1.3)}
+    @keyframes msgPop{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+
+    /* ---------- Reveal & extra motion ---------- */
+    .section.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+    .section.reveal.in{opacity:1;transform:none}
+    .section.reveal:not(.in) .wish-card,
+    .section.reveal:not(.in) .reasons li,
+    .section.reveal:not(.in) .duo-card{opacity:0}
+    .section.reveal.in .wish-card,
+    .section.reveal.in .reasons li,
+    .section.reveal.in .duo-card{animation:wishIn .55s cubic-bezier(.2,.7,.2,1) backwards}
+    .section.reveal.in .wish-card:nth-child(2){animation-delay:.06s}
+    .section.reveal.in .wish-card:nth-child(3){animation-delay:.12s}
+    .section.reveal.in .wish-card:nth-child(4){animation-delay:.18s}
+    .section.reveal.in .wish-card:nth-child(5){animation-delay:.24s}
+    .section.reveal.in .wish-card:nth-child(6){animation-delay:.3s}
+    .section.reveal.in .reasons li:nth-child(2){animation-delay:.06s}
+    .section.reveal.in .reasons li:nth-child(3){animation-delay:.12s}
+    .section.reveal.in .reasons li:nth-child(4){animation-delay:.18s}
+    .section.reveal.in .reasons li:nth-child(5){animation-delay:.24s}
+    .section.reveal.in .reasons li:nth-child(6){animation-delay:.3s}
+    .section.reveal.in .duo-card:nth-child(2){animation-delay:.1s}
+    @keyframes wishIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    .sign-heart{transform-origin:center;animation:heartBeat 2.4s ease-in-out infinite}
+    @keyframes heartBeat{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}45%{transform:scale(.95)}60%{transform:scale(1.12)}}
+    ::selection{background:var(--rose-soft);color:var(--ink)}
 
     /* ---------- Footer & confetti ---------- */
     .footer{padding:30px 24px 44px;padding-bottom:calc(44px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:14px}
     .fx-layer{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
     .fx-piece{position:absolute;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:2px;animation:fxFly 1s cubic-bezier(.2,.7,.3,1) forwards}
     @keyframes fxFly{0%{transform:translate(0,0) scale(1) rotate(0);opacity:1}100%{transform:translate(var(--fx,0),calc(var(--fy,-100px) + 130px)) scale(.6) rotate(320deg);opacity:0}}
+    .heart-fly{position:absolute;line-height:1;pointer-events:none;font-family:Georgia,"Times New Roman",serif;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:heartFly 1.4s ease-out forwards}
+    @keyframes heartFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--hx,0px)),calc(-50% - var(--hy,80px))) scale(1.15) rotate(var(--hr,0deg))}}
 
     @media (prefers-reduced-motion:reduce){
       *{transition:none !important;animation:none !important}
@@ -523,6 +731,7 @@
   </style>
 </head>
 <body>
+  <div class="progress" id="scrollProgress" aria-hidden="true" style="width: 0%;"></div>
   <main>
     <header class="hero">
       <div class="blob b1" aria-hidden="true"></div>
@@ -533,6 +742,8 @@
       <span class="float-deco dot" style="width:12px;height:12px;background:var(--rose);top:28%;right:16%;animation-delay:.8s" aria-hidden="true"></span>
       <span class="float-deco ring" style="width:20px;height:20px;top:62%;left:8%;animation-delay:1.4s" aria-hidden="true"></span>
       <span class="float-deco star" style="width:16px;height:16px;background:var(--sky);top:72%;right:10%;animation-delay:.4s" aria-hidden="true"></span>
+      <span class="float-deco dot" style="width:8px;height:8px;background:var(--lilac);top:45%;left:20%;animation-delay:2s" aria-hidden="true"></span>
+      <span class="float-deco star" style="width:14px;height:14px;background:var(--mint);top:54%;right:22%;animation-delay:1.1s" aria-hidden="true"></span>
       <p class="hero-top">маленькая страничка для тебя</p>
       <h1>Привет,<span class="name">Рита</span></h1>
       <p class="hero-badge">любимая балбеска</p>
@@ -548,7 +759,7 @@
       </nav>
     </header>
 
-    <section id="letter" class="section letter-section">
+    <section id="letter" class="section letter-section reveal">
       <h2>Письмо в конверте</h2>
       <p class="section-sub">Нажми на конверт, чтобы распечатать письмо.</p>
       <button type="button" class="envelope" id="openLetter" aria-expanded="false" aria-controls="letterText">
@@ -567,7 +778,7 @@
       </div>
     </section>
 
-    <section id="eyes" class="section eyes-section">
+    <section id="eyes" class="section eyes-section reveal">
       <h2>Голубые глаза</h2>
       <p class="section-sub">Самые красивые — и всегда выделяются из толпы. Нажми — подмигнёт.</p>
       <button type="button" class="eyes" id="eyesBtn" aria-label="Голубые глаза: нажми — подмигнёт">
@@ -581,22 +792,26 @@
           </defs>
           <g class="eye left">
             <path d="M12 55 Q70 12 128 55 Q70 98 12 55 Z" fill="#fff" stroke="#33304A" stroke-width="5"></path>
-            <circle cx="70" cy="55" r="24" fill="url(#iris)"></circle>
-            <circle cx="70" cy="55" r="10" fill="#1E2A44"></circle>
-            <circle cx="60" cy="45" r="6" fill="#fff" opacity=".9"></circle>
+            <g class="gaze">
+              <circle cx="70" cy="55" r="24" fill="url(#iris)"></circle>
+              <circle cx="70" cy="55" r="10" fill="#1E2A44"></circle>
+              <circle cx="60" cy="45" r="6" fill="#fff" opacity=".9"></circle>
+            </g>
           </g>
           <g class="eye right">
             <path d="M152 55 Q210 12 268 55 Q210 98 152 55 Z" fill="#fff" stroke="#33304A" stroke-width="5"></path>
-            <circle cx="210" cy="55" r="24" fill="url(#iris)"></circle>
-            <circle cx="210" cy="55" r="10" fill="#1E2A44"></circle>
-            <circle cx="200" cy="45" r="6" fill="#fff" opacity=".9"></circle>
+            <g class="gaze">
+              <circle cx="210" cy="55" r="24" fill="url(#iris)"></circle>
+              <circle cx="210" cy="55" r="10" fill="#1E2A44"></circle>
+              <circle cx="200" cy="45" r="6" fill="#fff" opacity=".9"></circle>
+            </g>
           </g>
         </svg>
       </button>
       <p class="eyes-msg" id="eyesMsg" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="wishes" class="section">
+    <section id="wishes" class="section reveal">
       <h2>Пожелания</h2>
       <p class="section-sub">Нажми на карточку — она откроется.</p>
       <div class="wish-grid">
@@ -628,7 +843,7 @@
       <p class="wish-done" id="wishesDone" hidden="">Все пожелания открыты! Ты сияешь ярче всех звёзд!</p>
     </section>
 
-    <section id="balbeska" class="section">
+    <section id="balbeska" class="section reveal">
       <h2>Любимая балбеска</h2>
       <p class="section-sub">Немного правды о тебе — с любовью.</p>
       <ul class="reasons">
@@ -645,7 +860,7 @@
       </div>
     </section>
 
-    <section id="style" class="section">
+    <section id="style" class="section reveal">
       <h2>Стиль и коты</h2>
       <p class="section-sub">Две вещи, в которых ты точно разбираешься.</p>
       <div class="duo">
@@ -675,7 +890,7 @@
       </div>
     </section>
 
-    <section id="mood" class="section">
+    <section id="mood" class="section reveal">
       <h2>Как ты сегодня?</h2>
       <p class="section-sub">Выбери, что подходит, — я подберу пару слов.</p>
       <div class="mood-row">
@@ -687,11 +902,12 @@
       <p class="mood-reply" id="moodReply" role="status" aria-live="polite">Выбери настроение — и здесь появится пара слов для тебя.</p>
     </section>
 
-    <section class="section">
+    <section class="section reveal">
       <h2>Котик на удачу</h2>
       <p class="section-sub">Тапай лапкой много раз — котик мурлыкнет и принесёт удачу.</p>
       <div class="spark-wrap">
-        <button type="button" class="spark-star pop" id="sparkBtn" aria-label="Кошачья лапка: нажми">
+        <div class="paw-halo" aria-hidden="true"></div>
+        <button type="button" class="spark-star" id="sparkBtn" aria-label="Кошачья лапка: нажми">
           <svg viewBox="0 0 64 64" aria-hidden="true">
             <ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"></ellipse>
             <ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"></ellipse>
@@ -701,7 +917,7 @@
           </svg>
         </button>
         <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
-        <p class="spark-msg" id="sparkMsg" role="status">Мур!</p>
+        <p class="spark-msg" id="sparkMsg" role="status"></p>
       </div>
     </section>
 
@@ -755,6 +971,47 @@
         winkTimer = setTimeout(function () { eyesBtn.classList.remove("wink"); }, 600);
         eyesMsg.textContent = "Подмигнула!";
       });
+      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        setInterval(function () {
+          eyesBtn.classList.add("blink");
+          setTimeout(function () { eyesBtn.classList.remove("blink"); }, 230);
+        }, 6500);
+      }
+
+      var eyesSvg = eyesBtn.querySelector(".eyes-svg");
+      var gazes = Array.prototype.slice.call(eyesBtn.querySelectorAll(".gaze"));
+      var lookTimer = null;
+      function lookAt(cx, cy) {
+        if (!eyesSvg || !gazes.length) return;
+        var r = eyesSvg.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var mx = ((cx - r.left) / r.width) * 280;
+        var my = ((cy - r.top) / r.height) * 110;
+        var centers = [70, 210];
+        gazes.forEach(function (g, i) {
+          var dx = mx - centers[i];
+          var dy = my - 55;
+          var d = Math.sqrt(dx * dx + dy * dy) || 1;
+          var k = Math.min(1, d / 90);
+          var tx = (dx / d) * 9 * k;
+          var ty = (dy / d) * 5.5 * k;
+          g.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px)";
+        });
+      }
+      function lookCenter() {
+        gazes.forEach(function (g) { g.style.transform = "translate(0px,0px)"; });
+      }
+      if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        window.addEventListener("pointermove", function (e) {
+          lookAt(e.clientX, e.clientY);
+        }, { passive: true });
+        document.addEventListener("pointerup", function (e) {
+          if (e.pointerType === "touch") {
+            if (lookTimer) clearTimeout(lookTimer);
+            lookTimer = setTimeout(lookCenter, 600);
+          }
+        });
+      }
 
       var cards = Array.prototype.slice.call(document.querySelectorAll(".wish-card"));
       var done = document.getElementById("wishesDone");
@@ -801,6 +1058,9 @@
             b.setAttribute("aria-pressed", b === btn ? "true" : "false");
           });
           moodReply.textContent = replies[btn.dataset.mood];
+          moodReply.classList.remove("pop");
+          void moodReply.offsetWidth;
+          moodReply.classList.add("pop");
         });
       });
 
@@ -836,12 +1096,102 @@
       }
       sparkBtn.addEventListener("click", function () {
         sparkMsg.textContent = sparkPhrases[sparkClicks % sparkPhrases.length];
+        sparkMsg.classList.remove("pop");
+        void sparkMsg.offsetWidth;
+        sparkMsg.classList.add("pop");
         sparkClicks++;
         sparkBtn.classList.remove("pop");
         void sparkBtn.offsetWidth;
         sparkBtn.classList.add("pop");
         burst();
       });
+
+      var heroName = document.querySelector(".hero h1 .name");
+      var tiltItems = Array.prototype.slice.call(document.querySelectorAll(".hero .blob, .hero .float-deco"));
+      var tiltOn = false;
+      function onTilt(e) {
+        var g = Math.max(-30, Math.min(30, e.gamma || 0));
+        var b = Math.max(-30, Math.min(30, (e.beta || 0) - 45));
+        var tx = (g / 30) * 12;
+        var ty = (b / 30) * 8;
+        tiltItems.forEach(function (el, i) {
+          var f = 0.6 + (i % 3) * 0.35;
+          try { el.style.translate = (tx * f).toFixed(1) + "px " + (ty * f).toFixed(1) + "px"; } catch (err) {}
+        });
+      }
+      function startTilt() {
+        if (tiltOn || !tiltItems.length) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (typeof DeviceOrientationEvent === "undefined") return;
+        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission().then(function (st) {
+            if (st === "granted") {
+              tiltOn = true;
+              window.addEventListener("deviceorientation", onTilt, true);
+            }
+          }).catch(function () {});
+        } else {
+          tiltOn = true;
+          window.addEventListener("deviceorientation", onTilt, true);
+        }
+      }
+      function spawnHearts(el) {
+        if (!el || !fxLayer) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var r = el.getBoundingClientRect();
+        var cols = ["#E5638C", "#C23F69", "#A98BE6", "#5AA9E6", "#FFB07C", "#69C8B2"];
+        for (var i = 0; i < 12; i++) {
+          var h = document.createElement("span");
+          h.className = "heart-fly";
+          h.textContent = "♥";
+          h.style.left = (r.left + r.width * (0.12 + Math.random() * 0.76)) + "px";
+          h.style.top = (r.top + r.height * (0.25 + Math.random() * 0.55)) + "px";
+          h.style.color = cols[i % cols.length];
+          h.style.fontSize = (14 + Math.random() * 16) + "px";
+          h.style.setProperty("--hx", (Math.random() * 60 - 30) + "px");
+          h.style.setProperty("--hy", (60 + Math.random() * 70) + "px");
+          h.style.setProperty("--hr", (Math.random() * 50 - 25) + "deg");
+          fxLayer.appendChild(h);
+          (function (el2) { setTimeout(function () { el2.remove(); }, 1450); })(h);
+        }
+        try {
+          if (el.animate) el.animate([{ transform: "scale(1)" }, { transform: "scale(1.08) rotate(-2deg)" }, { transform: "scale(1)" }], { duration: 450, easing: "ease" });
+        } catch (err) {}
+      }
+      if (heroName) {
+        heroName.addEventListener("click", function () {
+          spawnHearts(heroName);
+          startTilt();
+        });
+      }
+
+      var sections = Array.prototype.slice.call(document.querySelectorAll(".section"));
+      var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion && "IntersectionObserver" in window && sections.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        sections.forEach(function (sec) {
+          sec.classList.add("reveal");
+          io.observe(sec);
+        });
+      }
+
+      var progressBar = document.getElementById("scrollProgress");
+      function updateProgress() {
+        if (!progressBar) return;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var p = h > 0 ? window.scrollY / h : 0;
+        progressBar.style.width = Math.max(0, Math.min(1, p)) * 100 + "%";
+      }
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("resize", updateProgress);
+      updateProgress();
     })();
   </script>
 
