@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
+<html lang="ru">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFF9F4">
@@ -10,6 +11,7 @@
   <meta name="format-detection" content="telephone=no">
   <meta name="description" content="Уголок тепла: письмо, голубые глаза, пожелания и немного волшебства.">
   <title>Уголок тепла</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='%23FBDDE7'/%3E%3Cpath%20d='M32%2051.2l-3.3-3c-11.9-10.8-19.6-17.8-19.6-26.4%200-7%205.5-12.6%2012.4-12.6%203.9%200%207.6%201.8%2010.5%204.7%202.9-2.9%206.6-4.7%2010.5-4.7%206.9%200%2012.4%205.6%2012.4%2012.6%200%208.6-7.7%2015.6-19.6%2026.4l-3.3%203z'%20fill='%23E5638C'/%3E%3C/svg%3E">
   <style>
     @font-face{
       font-family:"Marck Script";
@@ -737,7 +739,7 @@
   </style>
 </head>
 <body>
-  <div class="progress" id="scrollProgress" aria-hidden="true" style="width: 0%;"></div>
+  <div class="progress" id="scrollProgress" aria-hidden="true"></div>
   <main>
     <header class="hero">
       <div class="blob b1" aria-hidden="true"></div>
@@ -753,7 +755,7 @@
       <p class="hero-top">маленькая страничка для тебя</p>
       <h1>Привет,<span class="name">Рита</span></h1>
       <p class="hero-badge">любимая балбеска</p>
-      <svg class="squiggle" viewBox="0 0 260 18" aria-hidden="true"><path d="M4 12 C 40 2, 70 16, 105 9 S 170 2, 200 10 S 245 15, 256 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg>
+      <svg class="squiggle" viewBox="0 0 260 18" aria-hidden="true"><path d="M4 12 C 40 2, 70 16, 105 9 S 170 2, 200 10 S 245 15, 256 7" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
       <p class="hero-sub">Здесь спрятались письмо, голубые глаза, пожелания и пара приятных мелочей. Нажми на то, что захочешь открыть, балбесочка ❤</p>
       <nav class="hero-links" aria-label="Разделы страницы">
         <a href="#letter">Письмо</a>
@@ -765,7 +767,7 @@
       </nav>
     </header>
 
-    <section id="letter" class="section letter-section reveal">
+    <section id="letter" class="section letter-section">
       <h2>Письмо в конверте</h2>
       <p class="section-sub">Нажми на конверт, чтобы распечатать письмо.</p>
       <button type="button" class="envelope" id="openLetter" aria-expanded="false" aria-controls="letterText">
@@ -775,41 +777,41 @@
         <span class="env-pocket" aria-hidden="true"></span>
         <span class="env-seal" aria-hidden="true"><span class="env-label">Открыть</span></span>
       </button>
-      <div class="letter" id="letterText" hidden="">
+      <div class="letter" id="letterText" hidden>
         <p class="letter-hello" id="letterHello">Приветик, Ритуля!</p>
         <p>А совсем скоро ты полетишь в снег, когда мы пойдём с тобой гулять, балбеска.</p>
         <p>Я очень дорожу тобой. Ты моя одна единственная, самая дорогая и любимая балбесочка, которую я никогда не хочу терять. И я очень рад тому дню, 30 ноября, когда начал с тобой общаться. 🙄 Ты для меня не мелочь — мне всегда важно, что у тебя и как у тебя. И чтобы у тебя и в мыслях такого не было — никакой холодности ко мне! И я всегда с тобой — что бы ни случилось, поддержу и помогу в любую минуту.</p>
         <p>И помни: кофе и чёрный чай — не твои друзья, зато зелёный чай и любимая большая шоколадка Milka всегда в тему. И я это помню!</p>
-        <p class="letter-sign">любимая балбесочка <svg class="sign-heart" viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.15em;display:inline-block;margin-left:4px"><defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF8FB0"></stop><stop offset="100%" stop-color="#E0355F"></stop></linearGradient></defs><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGrad)"></path></svg></p>
+        <p class="letter-sign">любимая балбесочка <svg class="sign-heart" viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.15em;display:inline-block;margin-left:4px"><defs><linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF8FB0"/><stop offset="100%" stop-color="#E0355F"/></linearGradient></defs><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGrad)"/></svg></p>
       </div>
     </section>
 
-    <section id="eyes" class="section eyes-section reveal">
+    <section id="eyes" class="section eyes-section">
       <h2>Голубые глаза</h2>
       <p class="section-sub">Самые красивые — и всегда выделяются из толпы. Нажми — подмигнёт.</p>
       <button type="button" class="eyes" id="eyesBtn" aria-label="Голубые глаза: нажми — подмигнёт">
         <svg class="eyes-svg" viewBox="0 0 280 110" aria-hidden="true">
           <defs>
             <radialGradient id="iris" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stop-color="#C9E8FF"></stop>
-              <stop offset="55%" stop-color="#6FB3EA"></stop>
-              <stop offset="100%" stop-color="#2E6DB4"></stop>
+              <stop offset="0%" stop-color="#C9E8FF"/>
+              <stop offset="55%" stop-color="#6FB3EA"/>
+              <stop offset="100%" stop-color="#2E6DB4"/>
             </radialGradient>
           </defs>
           <g class="eye left">
-            <path d="M12 55 Q70 12 128 55 Q70 98 12 55 Z" fill="#fff" stroke="#33304A" stroke-width="5"></path>
+            <path d="M12 55 Q70 12 128 55 Q70 98 12 55 Z" fill="#fff" stroke="#33304A" stroke-width="5"/>
             <g class="gaze">
-              <circle cx="70" cy="55" r="24" fill="url(#iris)"></circle>
-              <circle cx="70" cy="55" r="10" fill="#1E2A44"></circle>
-              <circle cx="60" cy="45" r="6" fill="#fff" opacity=".9"></circle>
+              <circle cx="70" cy="55" r="24" fill="url(#iris)"/>
+              <circle cx="70" cy="55" r="10" fill="#1E2A44"/>
+              <circle cx="60" cy="45" r="6" fill="#fff" opacity=".9"/>
             </g>
           </g>
           <g class="eye right">
-            <path d="M152 55 Q210 12 268 55 Q210 98 152 55 Z" fill="#fff" stroke="#33304A" stroke-width="5"></path>
+            <path d="M152 55 Q210 12 268 55 Q210 98 152 55 Z" fill="#fff" stroke="#33304A" stroke-width="5"/>
             <g class="gaze">
-              <circle cx="210" cy="55" r="24" fill="url(#iris)"></circle>
-              <circle cx="210" cy="55" r="10" fill="#1E2A44"></circle>
-              <circle cx="200" cy="45" r="6" fill="#fff" opacity=".9"></circle>
+              <circle cx="210" cy="55" r="24" fill="url(#iris)"/>
+              <circle cx="210" cy="55" r="10" fill="#1E2A44"/>
+              <circle cx="200" cy="45" r="6" fill="#fff" opacity=".9"/>
             </g>
           </g>
         </svg>
@@ -817,7 +819,7 @@
       <p class="eyes-msg" id="eyesMsg" role="status" aria-live="polite"></p>
     </section>
 
-    <section id="wishes" class="section reveal">
+    <section id="wishes" class="section">
       <h2>Пожелания</h2>
       <p class="section-sub">Нажми на карточку — она откроется.</p>
       <div class="wish-grid">
@@ -846,10 +848,10 @@
           <span class="wish-body">Ты супер, самая красивая и самая лучшая любимая балбесочка! У тебя стильный вкус и красивые глаза. Улыбнись — тебе идёт!</span>
         </button>
       </div>
-      <p class="wish-done" id="wishesDone" hidden="">Все пожелания открыты! Ты сияешь ярче всех звёзд!</p>
+      <p class="wish-done" id="wishesDone" hidden>Все пожелания открыты! Ты сияешь ярче всех звёзд!</p>
     </section>
 
-    <section id="balbeska" class="section reveal">
+    <section id="balbeska" class="section">
       <h2>Любимая балбеска</h2>
       <p class="section-sub">Немного правды о тебе — с любовью.</p>
       <ul class="reasons">
@@ -866,19 +868,19 @@
       </div>
     </section>
 
-    <section id="style" class="section reveal">
+    <section id="style" class="section">
       <h2>Стиль и коты</h2>
       <p class="section-sub">Две вещи, в которых ты точно разбираешься.</p>
       <div class="duo">
         <div class="duo-card cats-card">
           <svg class="cat-svg" viewBox="0 0 120 100" aria-hidden="true">
-            <path d="M26 42 L20 6 L46 26 Q60 20 74 26 L100 6 L94 42 Q104 56 96 72 Q84 92 60 92 Q36 92 24 72 Q16 56 26 42 Z" fill="currentColor"></path>
-            <circle cx="44" cy="54" r="8" fill="#fff"></circle>
-            <circle cx="76" cy="54" r="8" fill="#fff"></circle>
-            <circle cx="44" cy="54" r="3.6" fill="#33304A"></circle>
-            <circle cx="76" cy="54" r="3.6" fill="#33304A"></circle>
-            <path d="M60 64 L54 70 L66 70 Z" fill="#fff"></path>
-            <path d="M60 72 q-7 8 -14 3 M60 72 q7 8 14 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"></path>
+            <path d="M26 42 L20 6 L46 26 Q60 20 74 26 L100 6 L94 42 Q104 56 96 72 Q84 92 60 92 Q36 92 24 72 Q16 56 26 42 Z" fill="currentColor"/>
+            <circle cx="44" cy="54" r="8" fill="#fff"/>
+            <circle cx="76" cy="54" r="8" fill="#fff"/>
+            <circle cx="44" cy="54" r="3.6" fill="#33304A"/>
+            <circle cx="76" cy="54" r="3.6" fill="#33304A"/>
+            <path d="M60 64 L54 70 L66 70 Z" fill="#fff"/>
+            <path d="M60 72 q-7 8 -14 3 M60 72 q7 8 14 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
           </svg>
           <h3>Котики</h3>
           <p>Животных ты любишь, а котиков — в особенности. Это сразу видно: они к тебе идут сами.</p>
@@ -889,14 +891,14 @@
         </div>
       </div>
       <div class="paw-row" aria-hidden="true">
-        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"></ellipse><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"></path></svg>
-        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"></ellipse><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"></path></svg>
-        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"></ellipse><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"></path></svg>
-        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"></ellipse><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"></ellipse><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"></path></svg>
+        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"/><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"/><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"/><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"/><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"/></svg>
+        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"/><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"/><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"/><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"/><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"/></svg>
+        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"/><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"/><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"/><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"/><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"/></svg>
+        <svg class="paw" viewBox="0 0 64 64"><ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"/><ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"/><ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"/><ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"/><path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"/></svg>
       </div>
     </section>
 
-    <section id="mood" class="section reveal">
+    <section id="mood" class="section">
       <h2>Как ты сегодня?</h2>
       <p class="section-sub">Выбери, что подходит, — я подберу пару слов.</p>
       <div class="mood-row">
@@ -908,18 +910,18 @@
       <p class="mood-reply" id="moodReply" role="status" aria-live="polite">Выбери настроение — и здесь появится пара слов для тебя.</p>
     </section>
 
-    <section class="section reveal">
+    <section class="section">
       <h2>Котик на удачу</h2>
       <p class="section-sub">Тапай лапкой много раз — котик мурлыкнет и принесёт удачу.</p>
       <div class="spark-wrap">
         <div class="paw-halo" aria-hidden="true"></div>
         <button type="button" class="spark-star" id="sparkBtn" aria-label="Кошачья лапка: нажми">
           <svg viewBox="0 0 64 64" aria-hidden="true">
-            <ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"></ellipse>
-            <ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"></ellipse>
-            <ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"></ellipse>
-            <ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"></ellipse>
-            <path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"></path>
+            <ellipse cx="15" cy="27" rx="7" ry="9" fill="currentColor"/>
+            <ellipse cx="27" cy="16" rx="7" ry="9" fill="currentColor"/>
+            <ellipse cx="43" cy="18" rx="7" ry="9" fill="currentColor"/>
+            <ellipse cx="54" cy="30" rx="6" ry="8" fill="currentColor"/>
+            <path d="M34 33c-10 0-22 8-22 18 0 6 5 9 11 9 4 0 7-1 11-1s7 1 11 1c6 0 11-3 11-9 0-10-12-18-22-18z" fill="currentColor"/>
           </svg>
         </button>
         <div class="spark-layer" id="sparkLayer" aria-hidden="true"></div>
@@ -1200,6 +1202,5 @@
       updateProgress();
     })();
   </script>
-
-
-</body><mt-scrollbar style="color-scheme: initial; forced-color-adjust: initial; math-depth: initial; position-anchor: initial; text-size-adjust: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; accent-color: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; animation-trigger: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-shape: initial; border-start-end-radius: initial; border-start-start-radius: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; caret-shape: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; rule-break: initial; rule: initial; rule-inset: initial; rule-visibility-items: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; dominant-baseline: initial; dynamic-range-limit: initial; -electron-corner-smoothing: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; flex-line-count: initial; float: initial; flood-color: initial; flood-opacity: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interactivity: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; left: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; marker: initial; mask: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-margin-safety: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-position: initial; rule-overlap: initial; rx: initial; ry: initial; scale: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-fit: initial; text-indent: initial; text-justify: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; timeline-trigger: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; trigger-scope: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; view-transition-scope: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; will-change: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; display: block; position: fixed; top: 0px; right: 0px; bottom: 0px; width: 12px; z-index: 2147483647; pointer-events: none;"></mt-scrollbar></html>
+</body>
+</html>
