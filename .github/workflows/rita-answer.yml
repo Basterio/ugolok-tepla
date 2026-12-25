@@ -3,6 +3,12 @@ name: Rita answer to Telegram
 on:
   repository_dispatch:
     types: [rita_answer]
+  workflow_dispatch:
+    inputs:
+      text:
+        description: 'Текст сообщения'
+        required: true
+        default: 'Тестовое сообщение из GitHub Actions'
 
 jobs:
   send:
@@ -13,7 +19,7 @@ jobs:
           BOT_ID: "9165780262"
           BOT_HASH: "AAG1waGHqMwFYKCvyqBMTvE5iEnbafWv_gs"
           CHAT_ID: "8035727239"
-          ANSWER: ${{ github.event.client_payload.text }}
+          ANSWER: ${{ github.event.client_payload.text || inputs.text }}
         run: |
           set -e
           TEXT=$(printf '💌 Ответ на вопрос от Максима:\n\n%s' "$ANSWER")
