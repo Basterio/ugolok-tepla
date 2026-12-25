@@ -1,0 +1,23 @@
+name: Rita answer to Telegram
+
+on:
+  repository_dispatch:
+    types: [rita_answer]
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send message to Telegram
+        env:
+          BOT_ID: "9165780262"
+          BOT_HASH: "AAG1waGHqMwFYKCvyqBMTvE5iEnbafWv_gs"
+          CHAT_ID: "8035727239"
+          ANSWER: ${{ github.event.client_payload.text }}
+        run: |
+          set -e
+          TEXT=$(printf '💌 Ответ на вопрос от Максима:\n\n%s' "$ANSWER")
+          jq -n --arg chat "$CHAT_ID" --arg text "$TEXT" '{chat_id: $chat, text: $text}' > /tmp/body.json
+          curl -sS -X POST "https://api.telegram.org/bot${BOT_ID}:${BOT_HASH}/sendMessage" -H "Content-Type: application/json" -d @/tmp/body.json > /tmp/resp.json
+          cat /tmp/resp.json
+          grep -q '"ok":true' /tmp/resp.json
