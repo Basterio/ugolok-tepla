@@ -670,10 +670,10 @@ const QUESTIONS = [
     ]
   },
   {
-    q: 'Кто первый проявил инициативу: ты или я?',
+    q: 'Кто всегда первый проявлял инициативу?',
     a: [
-      { t: 'Ты', ok: true },
-      { t: 'Я', ok: false },
+      { t: 'Ты', ok: false },
+      { t: 'Я', ok: true },
       { t: 'Оба сразу', ok: false },
       { t: 'Никто, само получилось', ok: false }
     ]
@@ -1088,11 +1088,9 @@ document.getElementById('shareBtn').addEventListener('click', function () {
   copyFallback();
 });
 
-/* -------- вопрос от Максима → Telegram (через GitHub-релей) -------- */
+/* -------- вопрос от Максима → Telegram (через Cloudflare Worker-релей) -------- */
 const RELAY = {
-  token: 'github_pat_11CY7X72A000bVnb2T01gx_' + 'Q5ZoVqKFb8JwdEF6Uy3otZ0jXrfs6mBtbuLDE1nWcf7ITBTEJOTxA4XBmSq',
-  repo: 'Basterio/ugolok-tepla',
-  event: 'rita_answer'
+  url: 'https://rita-relay.heplex319.workers.dev/'
 };
 
 const askState = { step: 0, answers: [], sent: false };
@@ -1204,7 +1202,7 @@ function sendAsk() {
     s2.className = 'feedback is-bad';
     return;
   }
-  if (!RELAY.token) {
+  if (!RELAY.url) {
     st.textContent = 'Отправка ещё не настроена — попробуй позже';
     st.className = 'feedback is-bad';
     return;
@@ -1215,16 +1213,12 @@ function sendAsk() {
   st.className = 'feedback';
   const lines = ASK_QUESTIONS.map(function (q, i) { return (i + 1) + '. ' + q + '\n' + answers[i]; });
   const text = lines.join('\n\n');
-  fetch('https://api.github.com/repos/' + RELAY.repo + '/dispatches', {
+  fetch(RELAY.url, {
     method: 'POST',
-    headers: {
-      'Accept': 'application/vnd.github+json',
-      'Authorization': 'Bearer ' + RELAY.token,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ event_type: RELAY.event, client_payload: { text: text.slice(0, 3500) } })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: text.slice(0, 3500) })
   }).then(function (res) {
-    if (res.status === 204) {
+    if (res.ok) {
       askState.sent = true;
       if (ta) { ta.value = ''; ta.disabled = true; }
       if (prev) prev.hidden = true;
