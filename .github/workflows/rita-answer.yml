@@ -6,7 +6,7 @@ on:
       text:
         description: 'Текст сообщения'
         required: true
-        default: 'Тестовое сообщение из GitHub Actions'
+        default: ''
       kind:
         description: 'Тип сообщения: quiz — отчёт теста без подписи'
         required: false
@@ -20,18 +20,18 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
-          ANSWER: ${{ inputs.text }}
-          KIND: ${{ inputs.kind }}
         run: |
           set -e
           if [ -z "$BOT_TOKEN" ]; then echo "Secret TELEGRAM_BOT_TOKEN is not set"; exit 1; fi
           if [ -z "$CHAT_ID" ]; then CHAT_ID="8035727239"; fi
+          ANSWER=$(jq -r '.inputs.text // ""' "$GITHUB_EVENT_PATH")
+          KIND=$(jq -r '.inputs.kind // ""' "$GITHUB_EVENT_PATH")
           if [ "$KIND" = "quiz" ]; then
             TEXT="$ANSWER"
           else
             TEXT=$(printf '💌 Ответ на вопрос от Максима:\n\n%s' "$ANSWER")
           fi
-          jq -n --arg chat "$CHAT_ID" --arg text "$TEXT" '{chat_id: $chat, text: $text}' > /tmp/body.json
+          printf '%s' "$TEXT" > /tmp/body.txt
+          jq -n --arg chat "$CHAT_ID" --rawfile text /tmp/body.txt '{chat_id: $chat, text: $text}' > /tmp/body.json
           curl -sS -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" -H "Content-Type: application/json" -d @/tmp/body.json > /tmp/resp.json
-          cat /tmp/resp.json
-          grep -q '"ok":true' /tmp/resp.json
+          if grep -q '"ok":true' /tmp/resp.json; then echo "Message sent"; else echo "Telegram API error"; exit 1; fi
