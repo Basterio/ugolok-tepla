@@ -7,6 +7,10 @@ on:
         description: 'Текст сообщения'
         required: true
         default: 'Тестовое сообщение из GitHub Actions'
+      kind:
+        description: 'Тип сообщения: quiz — отчёт теста без подписи'
+        required: false
+        default: ''
 
 jobs:
   send:
@@ -17,11 +21,16 @@ jobs:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
           ANSWER: ${{ inputs.text }}
+          KIND: ${{ inputs.kind }}
         run: |
           set -e
           if [ -z "$BOT_TOKEN" ]; then echo "Secret TELEGRAM_BOT_TOKEN is not set"; exit 1; fi
           if [ -z "$CHAT_ID" ]; then CHAT_ID="8035727239"; fi
-          TEXT=$(printf '💌 Ответ на вопрос от Максима:\n\n%s' "$ANSWER")
+          if [ "$KIND" = "quiz" ]; then
+            TEXT="$ANSWER"
+          else
+            TEXT=$(printf '💌 Ответ на вопрос от Максима:\n\n%s' "$ANSWER")
+          fi
           jq -n --arg chat "$CHAT_ID" --arg text "$TEXT" '{chat_id: $chat, text: $text}' > /tmp/body.json
           curl -sS -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" -H "Content-Type: application/json" -d @/tmp/body.json > /tmp/resp.json
           cat /tmp/resp.json
