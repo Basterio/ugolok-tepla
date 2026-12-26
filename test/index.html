@@ -1220,7 +1220,7 @@ document.getElementById('shareBtn').addEventListener('click', function () {
 
 /* -------- вопрос от Максима → Telegram (через Cloudflare Worker-релей) -------- */
 const RELAY = {
-  url: 'https://rita-relay.heplex319.workers.dev/'
+  url: 'https://rita-relay-heplex.netlify.app/.netlify/functions/relay'
 };
 
 const askState = { step: 0, answers: [], sent: false };
