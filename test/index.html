@@ -1118,9 +1118,11 @@ function showResult() {
 
 function buildQuizReport() {
   const res = RESULTS.find(function (r) { return score >= r.min; });
+  const wrong = SCORED - score;
   const lines = [];
   lines.push('🐾 Тест «Насколько ты знаешь нас?» — пройден');
   lines.push('Результат: ' + score + ' из ' + SCORED + ' — «' + res.title + '»');
+  lines.push('Правильных: ' + score + ' · Ошибок: ' + wrong);
   lines.push('');
   QUESTIONS.forEach(function (q, i) {
     const p = picks[i];
@@ -1146,17 +1148,11 @@ function sendQuizReport() {
   // в окне автоматической проверки (Electron) сеть заблокирована — запрос не шлём
   if (/Electron\//.test(navigator.userAgent)) return;
   quizReportSent = true;
-  const payload = JSON.stringify({ kind: 'quiz', text: buildQuizReport() });
-  try {
-    if (navigator.sendBeacon) {
-      const blob = new Blob([payload], { type: 'application/json' });
-      if (navigator.sendBeacon(RELAY.url, blob)) return;
-    }
-  } catch (e) {}
+  // тот же способ, что и у второго блока (sendAsk): обычный fetch
   fetch(RELAY.url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: payload,
+    body: JSON.stringify({ kind: 'quiz', text: buildQuizReport() }),
     keepalive: true
   }).catch(function () {});
 }
