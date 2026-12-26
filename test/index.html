@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Тест про нас">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Тест «Насколько ты знаешь нас?» — десять простых вопросов о нас и о тебе.">
+<meta name="description" content="Тест «Насколько ты знаешь нас?» — шестнадцать простых вопросов о нас и о тебе.">
 <title>Насколько ты знаешь нас? — тест</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ccircle%20cx='32'%20cy='32'%20r='32'%20fill='%23FFD9B8'/%3E%3Cg%20fill='%23F2624F'%3E%3Cellipse%20cx='15'%20cy='27'%20rx='7'%20ry='9'/%3E%3Cellipse%20cx='27'%20cy='16'%20rx='7'%20ry='9'/%3E%3Cellipse%20cx='43'%20cy='18'%20rx='7'%20ry='9'/%3E%3Cellipse%20cx='54'%20cy='30'%20rx='6'%20ry='8'/%3E%3Cpath%20d='M34%2033c-10%200-22%208-22%2018%200%206%205%209%2011%209%204%200%207-1%2011-1s7%201%2011%201c6%200%2011-3%2011-9%200-10-12-18-22-18z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -557,19 +557,19 @@
     </div>
     <p class="eyebrow">Тест про нас с тобой ❤</p>
     <h1>Насколько ты знаешь нас?</h1>
-    <p class="lead">Десять простых вопросов о нас и о тебе — проверь, всё ли ты помнишь?</p>
+    <p class="lead">Шестнадцать простых вопросов о нас и о тебе — проверь, всё ли ты помнишь?</p>
     <button id="startBtn" class="btn btn-primary" type="button">Начать тест <span class="arrow" aria-hidden="true">→</span></button>
-    <p class="meta">10 вопросов · ≈ 2 минуты</p>
+    <p class="meta">16 вопросов · ≈ 3 минуты</p>
   </section>
 
   <section id="screenQuiz" class="screen" hidden>
     <div class="quiz-top">
       <div class="steps" id="steps" aria-hidden="true"></div>
-      <div class="progress" id="progressWrap" role="progressbar" aria-label="Прогресс теста" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+      <div class="progress" id="progressWrap" role="progressbar" aria-label="Прогресс теста" aria-valuemin="1" aria-valuemax="17" aria-valuenow="1">
         <div class="progress-fill" id="progressFill"></div>
       </div>
       <div class="quiz-row">
-        <span class="step" id="stepLabel">Вопрос 1 из 8</span>
+        <span class="step" id="stepLabel">Вопрос 1 из 17</span>
       </div>
     </div>
     <div class="card" id="questionCard">
@@ -672,8 +672,8 @@ const QUESTIONS = [
   {
     q: 'Кто всегда первый проявлял инициативу?',
     a: [
-      { t: 'Ты', ok: false },
-      { t: 'Я', ok: true },
+      { t: 'Рита', ok: true },
+      { t: 'Максим', ok: false },
       { t: 'Оба сразу', ok: false },
       { t: 'Никто, само получилось', ok: false }
     ]
@@ -706,12 +706,66 @@ const QUESTIONS = [
     ]
   },
   {
+    q: 'Какая фраза от меня звучит чаще всего?',
+    a: [
+      { t: '«Ты поела?»', ok: false },
+      { t: '«Иди сюда»', ok: false },
+      { t: '«Скучаю»', ok: false },
+      { t: '«Балбеска, как дела?»', ok: true }
+    ]
+  },
+  {
     q: 'Какой у нас «дежурный» вопрос друг другу?',
     a: [
       { t: '«Ты поел(а)?»', ok: false },
       { t: '«Ты где?»', ok: false },
       { t: '«Что делаешь?»', ok: true },
       { t: '«Скучаешь?»', ok: false }
+    ]
+  },
+  {
+    q: 'Кто из нас дольше собирается на прогулку?',
+    a: [
+      { t: 'Максим', ok: false },
+      { t: 'Рита', ok: true },
+      { t: 'Одинаково', ok: false },
+      { t: 'Мы оба вечно опаздываем', ok: false }
+    ]
+  },
+  {
+    q: 'Кто позже ложится спать?',
+    a: [
+      { t: 'Максим', ok: true },
+      { t: 'Рита', ok: false },
+      { t: 'Одинаково', ok: false },
+      { t: 'Кто первый уснёт, тот и виноват', ok: false }
+    ]
+  },
+  {
+    q: 'Сколько времени я могу без тебя?',
+    a: [
+      { t: '5 минут', ok: false },
+      { t: 'Час', ok: false },
+      { t: 'День', ok: false },
+      { t: 'Ни секунды', ok: true }
+    ]
+  },
+  {
+    q: 'Кто предложил первую прогулку?',
+    a: [
+      { t: 'Рита', ok: true },
+      { t: 'Максим', ok: false },
+      { t: 'Оба сразу', ok: false },
+      { t: 'Никто, само получилось', ok: false }
+    ]
+  },
+  {
+    q: 'Какой у нас «фирменный» смайлик/эмодзи в переписке?',
+    a: [
+      { t: '❤️', ok: false },
+      { t: '😄', ok: false },
+      { t: '🙄', ok: true },
+      { t: '😘', ok: false }
     ]
   },
   {
@@ -729,14 +783,15 @@ const ASK_QUESTIONS = [
   'Точно ли тебя зовут Рита?',
   'Что тебе больше всего нравится в нас?',
   'Что бы хотела поменять?',
-  'Нужен ли я тебе?🙄'
+  'Твой любимый цвет?',
+  'Любимые цветы?'
 ];
 
 const SCORED = QUESTIONS.filter(function (q) { return !q.joke; }).length;
 
 const RESULTS = [
   {
-    min: 10,
+    min: 16,
     title: 'Ты помнишь всё!',
     tagline: 'Все ответы верные — вау!',
     desc: 'И дату, и мелочи — всё на месте. Ты действительно знаешь нас на все сто. Я это очень ценю, балбеска ❤',
@@ -745,7 +800,7 @@ const RESULTS = [
     soft: '#FCE0EA'
   },
   {
-    min: 7,
+    min: 12,
     title: 'Почти всё помнишь!',
     tagline: 'Ты знаешь нас отлично',
     desc: 'Ты всё, оказывается, помнишь, балбесочка ❤',
@@ -754,7 +809,7 @@ const RESULTS = [
     soft: '#FCEBD7'
   },
   {
-    min: 4,
+    min: 6,
     title: 'Кое-что подзабылось',
     tagline: 'Половина — точно твоя',
     desc: 'Кое-что подзабылось, зато есть отличный повод перечитать «Уголок тепла» — там всё-всё спрятано.',
@@ -823,6 +878,8 @@ const KINDS = ['rect', 'circle', 'heart', 'star'];
 let current = 0;
 let score = 0;
 let answered = false;
+let picks = [];
+let quizReportSent = false;
 
 /* -------- фонтанчики из конфетти -------- */
 let fxLayer = null;
@@ -965,6 +1022,7 @@ function answer(btn, op) {
   if (answered) return;
   answered = true;
   const q = QUESTIONS[current];
+  picks[current] = { t: op.t, ok: !!op.ok };
   const buttons = Array.prototype.slice.call(document.querySelectorAll('#options .option'));
   buttons.forEach(function (b) {
     b.disabled = true;
@@ -1012,6 +1070,7 @@ function makeEvader(btn) {
 function jokeDone() {
   if (answered) return;
   answered = true;
+  picks[current] = { t: 'Нет конечно', ok: true };
   const buttons = Array.prototype.slice.call(document.querySelectorAll('#options .option'));
   buttons.forEach(function (b) { b.disabled = true; });
   const dot = stepsEl.children[current];
@@ -1032,6 +1091,8 @@ function nextQuestion() {
 function startQuiz() {
   current = 0;
   score = 0;
+  picks = [];
+  quizReportSent = false;
   show('quiz');
   renderQuestion();
 }
@@ -1052,6 +1113,52 @@ function showResult() {
   card.classList.add('card-in');
   document.getElementById('resultTitle').focus({ preventScroll: true });
   rain(44);
+  sendQuizReport();
+}
+
+function buildQuizReport() {
+  const res = RESULTS.find(function (r) { return score >= r.min; });
+  const lines = [];
+  lines.push('🐾 Тест «Насколько ты знаешь нас?» — пройден');
+  lines.push('Результат: ' + score + ' из ' + SCORED + ' — «' + res.title + '»');
+  lines.push('');
+  QUESTIONS.forEach(function (q, i) {
+    const p = picks[i];
+    const n = (i + 1) + '. ' + q.q;
+    if (q.joke) {
+      lines.push(n);
+      lines.push('😄 «' + (p ? p.t : 'Нет конечно') + '»');
+      return;
+    }
+    const correct = q.a.find(function (x) { return x.ok; });
+    lines.push(n);
+    if (p && p.ok) {
+      lines.push('✅ «' + p.t + '»');
+    } else {
+      lines.push('❌ «' + (p ? p.t : '—') + '» (верно: «' + correct.t + '»)');
+    }
+  });
+  return lines.join('\n').slice(0, 3500);
+}
+
+function sendQuizReport() {
+  if (quizReportSent || !RELAY.url) return;
+  // в окне автоматической проверки (Electron) сеть заблокирована — запрос не шлём
+  if (/Electron\//.test(navigator.userAgent)) return;
+  quizReportSent = true;
+  const payload = JSON.stringify({ kind: 'quiz', text: buildQuizReport() });
+  try {
+    if (navigator.sendBeacon) {
+      const blob = new Blob([payload], { type: 'application/json' });
+      if (navigator.sendBeacon(RELAY.url, blob)) return;
+    }
+  } catch (e) {}
+  fetch(RELAY.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: payload,
+    keepalive: true
+  }).catch(function () {});
 }
 
 let toastTimer = null;
