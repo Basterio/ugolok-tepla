@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка отправки</title>
+<style>
+  body { font-family: system-ui, Arial, sans-serif; padding: 16px; line-height: 1.45; background: #fff7f2; color: #3a2a25; }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  p { margin: 4px 0 12px; }
+  button { font-size: 18px; padding: 12px 20px; border-radius: 14px; border: 0; background: #d96c66; color: #fff; font-weight: 600; }
+  button:disabled { opacity: .6; }
+  #log { white-space: pre-wrap; word-break: break-word; background: #fff; border-radius: 12px; padding: 12px; font-size: 14px; margin-top: 14px; max-height: 70vh; overflow: auto; }
+  .ok { color: #1a7f37; }
+  .bad { color: #b42318; }
+  .dim { color: #7a6a62; }
+</style>
+</head>
+<body>
+<h1>Проверка отправки</h1>
+<p>Открой это на телефоне и нажми «Проверить» — покажу, какие адреса доступны с твоего интернета.</p>
+<button id="run">Проверить</button>
+<pre id="log">Нажми «Проверить»…</pre>
+<script>
+var logEl = document.getElementById('log');
+function add(s, cls) {
+  var d = document.createElement('div');
+  if (cls) d.className = cls;
+  d.textContent = s;
+  logEl.appendChild(d);
+}
+function timeoutFetch(url, opts, ms) {
+  var ctl = new AbortController();
+  var t = setTimeout(function () { ctl.abort(); }, ms);
+  opts = opts || {};
+  opts.signal = ctl.signal;
+  opts.cache = 'no-store';
+  return fetch(url, opts).then(function (res) { clearTimeout(t); return res; },
+                               function (err) { clearTimeout(t); throw err; });
+}
+var NETLIFY_URL = 'https://rita-relay-heplex.netlify.app/.netlify/functions/relay';
+var WORKER_URL = 'https://rita-relay.heplex319.workers.dev/';
+var TEST_PAGE = 'https://basterio.github.io/ugolok-tepla/test/index.html';
+
+async function probe(name, url) {
+  var t0 = Date.now();
+  try {
+    var res = await timeoutFetch(url, { method: 'GET' }, 8000);
+    var txt = '';
+    try { txt = (await res.text()).slice(0, 120); } catch (e) {}
+    add(name + ': ответ ' + res.status + ' за ' + (Date.now() - t0) + ' мс — ' + txt, res.status < 500 ? 'ok' : 'bad');
+  } catch (e) {
+    add(name + ': НЕ ОТВЕЧАЕТ за 8 с (' + (e && e.name === 'AbortError' ? 'таймаут' : String(e)) + ')', 'bad');
+  }
+}
+async function send(name, url, text) {
+  var t0 = Date.now();
+  try {
+    var res = await timeoutFetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'quiz', text: text })
+    }, 8000);
+    var txt = '';
+    try { txt = (await res.text()).slice(0, 200); } catch (e) {}
+    add(name + ': ответ ' + res.status + ' ' + txt + ' за ' + (Date.now() - t0) + ' мс', res.ok ? 'ok' : 'bad');
+  } catch (e) {
+    add(name + ': НЕ ОТВЕЧАЕТ за 8 с (' + (e && e.name === 'AbortError' ? 'таймаут' : String(e)) + ')', 'bad');
+  }
+}
+
+document.getElementById('run').addEventListener('click', async function () {
+  var btn = this;
+  btn.disabled = true;
+  logEl.textContent = '';
+  add('Время: ' + new Date().toLocaleString(), 'dim');
+  add('Адрес страницы: ' + location.href, 'dim');
+  add('Браузер: ' + navigator.userAgent, 'dim');
+  add('', 'dim');
+  add('— Доступность адресов —');
+  await probe('Netlify', NETLIFY_URL);
+  await probe('Старый воркер', WORKER_URL);
+  add('', 'dim');
+  add('— Какая версия страницы теста лежит на GitHub Pages —');
+  try {
+    var r0 = await timeoutFetch(TEST_PAGE, { method: 'GET' }, 8000);
+    var h0 = await r0.text();
+    add('На GitHub Pages: ' + (h0.indexOf('rita-relay-heplex') !== -1 ? 'НОВАЯ (Netlify)' : 'ВОРОТ — СТАРАЯ (workers.dev)'), h0.indexOf('rita-relay-heplex') !== -1 ? 'ok' : 'bad');
+  } catch (e) {
+    add('Страница теста: ошибка ' + e, 'bad');
+  }
+  add('', 'dim');
+  add('— Пробное сообщение в Telegram —');
+  await send('Netlify (отправка)', NETLIFY_URL, 'Проверка связи с телефона — netlify (' + new Date().toLocaleTimeString() + ')');
+  await send('Старый воркер (отправка)', WORKER_URL, 'Проверка связи с телефона — worker (' + new Date().toLocaleTimeString() + ')');
+  add('', 'dim');
+  add('Готово. Сделай скриншот этого экрана.');
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
