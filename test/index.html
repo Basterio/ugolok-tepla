@@ -1144,17 +1144,11 @@ function buildQuizReport() {
 }
 
 function sendQuizReport() {
-  if (quizReportSent || !RELAY.url) return;
+  if (quizReportSent || !RELAY.token) return;
   // в окне автоматической проверки (Electron) сеть заблокирована — запрос не шлём
   if (/Electron\//.test(navigator.userAgent)) return;
   quizReportSent = true;
-  // тот же способ, что и у второго блока (sendAsk): обычный fetch
-  fetch(RELAY.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ kind: 'quiz', text: buildQuizReport() }),
-    keepalive: true
-  }).catch(function () {});
+  sendToGitHub(buildQuizReport(), 'quiz').catch(function () {});
 }
 
 let toastTimer = null;
@@ -1218,10 +1212,24 @@ document.getElementById('shareBtn').addEventListener('click', function () {
   copyFallback();
 });
 
-/* -------- вопрос от Максима → Telegram (через Cloudflare Worker-релей) -------- */
+/* -------- вопрос от Максима → Telegram (через GitHub API: workflow_dispatch) -------- */
 const RELAY = {
-  url: 'https://rita-relay-heplex.netlify.app/.netlify/functions/relay'
+  token: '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',
+  repo: 'Basterio/ugolok-tepla',
+  workflow: 'rita-answer.yml'
 };
+
+function sendToGitHub(text, kind) {
+  return fetch('https://api.github.com/repos/' + RELAY.repo + '/actions/workflows/' + RELAY.workflow + '/dispatches', {
+    method: 'POST',
+    headers: {
+      'Accept': 'application/vnd.github+json',
+      'Authorization': 'Bearer ' + RELAY.token,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ ref: 'main', inputs: { text: String(text).slice(0, 3500), kind: kind || '' } })
+  });
+}
 
 const askState = { step: 0, answers: [], sent: false };
 
@@ -1332,7 +1340,7 @@ function sendAsk() {
     s2.className = 'feedback is-bad';
     return;
   }
-  if (!RELAY.url) {
+  if (!RELAY.token) {
     st.textContent = 'Отправка ещё не настроена — попробуй позже';
     st.className = 'feedback is-bad';
     return;
@@ -1343,11 +1351,7 @@ function sendAsk() {
   st.className = 'feedback';
   const lines = ASK_QUESTIONS.map(function (q, i) { return (i + 1) + '. ' + q + '\n' + answers[i]; });
   const text = lines.join('\n\n');
-  fetch(RELAY.url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: text.slice(0, 3500) })
-  }).then(function (res) {
+  sendToGitHub(text, '').then(function (res) {
     if (res.ok) {
       askState.sent = true;
       if (ta) { ta.value = ''; ta.disabled = true; }
